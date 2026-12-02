@@ -18,7 +18,7 @@ Choose the output you need: Batch captions, speech intelligence, or a live trans
 
 ## Choose a workflow
 
-- **Produce SRT captions:** [Video Captioning](../../use-cases/02-video-captioning/README.md) submits audio or video to the Batch API and retrieves timestamped subtitles. Review the text and timing before publishing.
+- **Produce SRT captions:** [Video Captioning](../../use-cases/02-video-captioning/README.md) submits audio or video to the Batch API and retrieves timestamped subtitles. Review the text and timing before publishing. For an archive of many recordings, [Bulk Batch Transcription](../../use-cases/12-bulk-batch-transcription/README.md) produces SRT, TXT, and JSON for every file with concurrent jobs and safe resume, from the command line or a local web app.
 - **Extract transcript insights:** [Speech intelligence](../../basics/04-audio-intelligence/README.md) requests sentiment, topics, and summaries. [Call Center Analytics](../../use-cases/03-call-center-analytics/README.md) applies them to stereo recordings with channel labels.
 - **Build a mobile viewer:** [Flutter Mobile Transcription](../../use-cases/09-flutter-mobile-transcription/README.md) renders transcripts, subtitles, and supported speech-intelligence results from direct Batch API jobs.
 - **Display speech as it happens:** [Wall of Voices](../../use-cases/10-wall-of-voices/README.md) turns per-word language tags into a live multilingual wall. It uses the preview Realtime endpoint and requires the appropriate access.
@@ -36,6 +36,7 @@ Captions, diarization, summaries, sentiment, and topics are separate request fea
 | [Flutter Mobile Transcription App](<../../use-cases/09-flutter-mobile-transcription/README.md>) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart<br>intermediate | [Local](<../../use-cases/09-flutter-mobile-transcription/README.md>) |
 | [Wall of Voices](<../../use-cases/10-wall-of-voices/README.md>) **Preview** | Display live multilingual transcripts with per-word language labels and colors. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python, JavaScript<br>intermediate | [Recording](<../../use-cases/10-wall-of-voices/assets/wall-of-voices.gif>) · [Local](<../../use-cases/10-wall-of-voices/README.md>) |
 | [Vobiz Live Call Transcription](<../../integrations/vobiz/02-live-call-transcription/README.md>) | Transcribe both sides of a live phone call as separate speakers with channel diarization. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python<br>intermediate | [Local](<../../integrations/vobiz/02-live-call-transcription/README.md>) |
+| [Bulk Batch Transcription](<../../use-cases/12-bulk-batch-transcription/README.md>) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript<br>intermediate | [Local](<../../use-cases/12-bulk-batch-transcription/README.md>) · [Recording](<../../use-cases/12-bulk-batch-transcription/assets/bulk-batch-transcription.gif>) |
 
 ### Demo access
 

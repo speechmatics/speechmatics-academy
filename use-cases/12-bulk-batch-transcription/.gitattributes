@@ -1,0 +1,3 @@
+# Windows batch files need CRLF; the macOS launcher must keep LF
+*.bat text eol=crlf
+*.command text eol=lf
