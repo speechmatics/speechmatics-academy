@@ -5,7 +5,7 @@
 
 # Catalog version and metadata
 version: "2.0.0"
-last_updated: "2026-10-22"
+last_updated: "2026-11-26"
 
 # Categories and controlled vocabularies
 categories:
@@ -1270,6 +1270,43 @@ examples:
       - type: "local"
         url: "use-cases/11-oak-consultation-studio/README.md"
         description: "Run the browser app and Python token broker locally."
+  - id: "bulk-batch-transcription"
+    title: "Bulk Batch Transcription"
+    description: "Transcribe folders or URL lists of long recordings into one SRT, TXT and JSON per file with concurrent Batch API jobs on Melia 1, Oak 1, Enhanced or Standard, with every extra option each model accepts (translation, summaries, chapters, topics, Entity Detection, PII Redaction and more), from the command line or a local web app: cost and time estimates before anything is billed, shared back-off on rate limits, a resumable manifest, per-file progress with pause and resume, and lost-response recovery through tracking metadata so no file is submitted twice."
+    summary: "Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app."
+    category: "use-cases"
+    difficulty: "intermediate"
+    languages: ["python", "javascript"]
+    features:
+      - "batch-transcription"
+      - "speaker-diarization"
+      - "channel-diarization"
+      - "custom-vocabulary"
+      - "audio-intelligence"
+      - "sentiment-analysis"
+      - "topic-detection"
+      - "summarization"
+      - "translation"
+    integrations: []
+    path: "use-cases/12-bulk-batch-transcription"
+    readme: "use-cases/12-bulk-batch-transcription/README.md"
+    tags: ["batch", "bulk", "melia", "video", "subtitles", "srt", "dry-run", "concurrency", "resume", "idempotency", "manifest", "fetch-url", "rate-limits", "web-app", "fastapi", "oak", "translation", "summarization", "pii-redaction", "entities"]
+    last_updated: "2026-12-01"
+    estimated_time: "15 minutes"
+    packages: ["speechmatics-batch"]
+    apis: ["batch"]
+    collections: ["captions-insights"]
+    models: ["melia-1", "oak-1", "enhanced", "standard"]
+    lifecycle: "current"
+    kind: "code"
+    order: 36
+    demos:
+      - type: "local"
+        url: "use-cases/12-bulk-batch-transcription/README.md"
+        description: "Speechmatics API key and a folder of recordings or a list of audio URLs; the web app starts from a double-click launcher, and a dry run or demo mode needs no key."
+      - type: "recording"
+        url: "use-cases/12-bulk-batch-transcription/assets/bulk-batch-transcription.gif"
+        description: "Recorded web app walkthrough in demo mode: adding folders, choosing a model and extra options, estimates, live per-file progress and a transcript preview."
 
 # Community metadata and CLI discovery
 community_subcategories: ["use-cases", "integrations", "tools", "experiments"]

@@ -4,7 +4,7 @@
 
 <!-- Generated from docs/index.yaml; run .github/scripts/generate_catalog.py. -->
 
-35 examples. Metadata updated 2026-10-22.
+36 examples. Metadata updated 2026-11-26.
 
 Service availability: implementation lifecycle describes this example, not an access guarantee. Check the linked API documentation and your account access before running it. A local demo requires setup; a recording shows a captured session.
 
@@ -26,6 +26,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Video Captioning](<../use-cases/02-video-captioning/README.md>) · [Details](#example-video-captioning) | Generate SRT captions from video with the Batch API. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | beginner |
 | [Call Center Analytics](<../use-cases/03-call-center-analytics/README.md>) · [Details](#example-call-center-analytics) | Analyze recorded calls with channel labels, sentiment, topics, and summaries. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | beginner |
 | [Medical Microbatching](<../use-cases/07-medical-microbatching/README.md>) · [Details](#example-medical-microbatching) | Split microphone audio into Batch jobs with optional speaker tracking and Medical settings. | [Batch](<https://pypi.org/project/speechmatics-batch/>), [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="package-speechmatics-rt"></a>
 ### Speechmatics Realtime SDK
@@ -131,6 +132,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Medical Microbatching](<../use-cases/07-medical-microbatching/README.md>) · [Details](#example-medical-microbatching) | Split microphone audio into Batch jobs with optional speaker tracking and Medical settings. | [Batch](<https://pypi.org/project/speechmatics-batch/>), [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
 | [Oak Consultation Studio](<../use-cases/11-oak-consultation-studio/README.md>) · [Details](#example-oak-consultation-studio) | Explore multilingual medical transcripts with Oak 1, audio playback, and speaker labels. | Direct API / configuration | Python, JavaScript | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-realtime-transcription"></a>
 ### Realtime transcription
@@ -184,6 +186,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Medical Microbatching](<../use-cases/07-medical-microbatching/README.md>) · [Details](#example-medical-microbatching) | Split microphone audio into Batch jobs with optional speaker tracking and Medical settings. | [Batch](<https://pypi.org/project/speechmatics-batch/>), [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
 | [Oak Consultation Studio](<../use-cases/11-oak-consultation-studio/README.md>) · [Details](#example-oak-consultation-studio) | Explore multilingual medical transcripts with Oak 1, audio playback, and speaker labels. | Direct API / configuration | Python, JavaScript | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-speaker-identification"></a>
 ### Speaker identification
@@ -208,6 +211,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
 | [Oak Consultation Studio](<../use-cases/11-oak-consultation-studio/README.md>) · [Details](#example-oak-consultation-studio) | Explore multilingual medical transcripts with Oak 1, audio playback, and speaker labels. | Direct API / configuration | Python, JavaScript | intermediate |
 | [Vobiz Live Call Transcription](<../integrations/vobiz/02-live-call-transcription/README.md>) · [Details](#example-vobiz-live-call-transcription) | Transcribe both sides of a live phone call as separate speakers with channel diarization. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-custom-vocabulary"></a>
 ### Custom dictionary
@@ -225,6 +229,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Medical Assistant](<../use-cases/06-medical-assistant/README.md>) **Preview** · [Details](#example-medical-assistant) | Transcribe Arabic and English consultations and draft structured fields and SOAP notes. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python, JavaScript | advanced |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
 | [Vobiz Phone Voice Agent](<../integrations/vobiz/01-phone-voice-agent/README.md>) · [Details](#example-vobiz-phone-voice-agent) | Answer phone calls with agent STT, an LLM, and streamed TTS over a Vobiz audio stream. | [Agent STT](<https://pypi.org/project/speechmatics-agent-stt/>), [TTS](<https://pypi.org/project/speechmatics-tts/>) | Python | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-audio-intelligence"></a>
 ### Speech intelligence
@@ -234,6 +239,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Speech intelligence - Sentiment, Topics and Summaries](<../basics/04-audio-intelligence/README.md>) · [Details](#example-audio-intelligence) | Extract sentiment, topics, and summaries from a recording. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | intermediate |
 | [Call Center Analytics](<../use-cases/03-call-center-analytics/README.md>) · [Details](#example-call-center-analytics) | Analyze recorded calls with channel labels, sentiment, topics, and summaries. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | beginner |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-sentiment-analysis"></a>
 ### Sentiment analysis
@@ -242,6 +248,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | --- | --- | --- | --- | --- |
 | [Speech intelligence - Sentiment, Topics and Summaries](<../basics/04-audio-intelligence/README.md>) · [Details](#example-audio-intelligence) | Extract sentiment, topics, and summaries from a recording. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | intermediate |
 | [Call Center Analytics](<../use-cases/03-call-center-analytics/README.md>) · [Details](#example-call-center-analytics) | Analyze recorded calls with channel labels, sentiment, topics, and summaries. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | beginner |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-topic-detection"></a>
 ### Topic detection
@@ -251,6 +258,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Speech intelligence - Sentiment, Topics and Summaries](<../basics/04-audio-intelligence/README.md>) · [Details](#example-audio-intelligence) | Extract sentiment, topics, and summaries from a recording. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | intermediate |
 | [Call Center Analytics](<../use-cases/03-call-center-analytics/README.md>) · [Details](#example-call-center-analytics) | Analyze recorded calls with channel labels, sentiment, topics, and summaries. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | beginner |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-summarization"></a>
 ### Summarization
@@ -260,6 +268,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Speech intelligence - Sentiment, Topics and Summaries](<../basics/04-audio-intelligence/README.md>) · [Details](#example-audio-intelligence) | Extract sentiment, topics, and summaries from a recording. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | intermediate |
 | [Call Center Analytics](<../use-cases/03-call-center-analytics/README.md>) · [Details](#example-call-center-analytics) | Analyze recorded calls with channel labels, sentiment, topics, and summaries. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python | beginner |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-translation"></a>
 ### Translation
@@ -268,6 +277,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | --- | --- | --- | --- | --- |
 | [Multilingual &amp; Translation](<../basics/05-multilingual-translation/README.md>) · [Details](#example-multilingual-translation) | Stream English microphone audio and display Spanish and Russian translations. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="feature-text-to-speech"></a>
 ### Text to Speech
@@ -365,6 +375,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Oak Consultation Studio](<../use-cases/11-oak-consultation-studio/README.md>) · [Details](#example-oak-consultation-studio) | Explore multilingual medical transcripts with Oak 1, audio playback, and speaker labels. | Direct API / configuration | Python, JavaScript | intermediate |
 | [Vobiz Phone Voice Agent](<../integrations/vobiz/01-phone-voice-agent/README.md>) · [Details](#example-vobiz-phone-voice-agent) | Answer phone calls with agent STT, an LLM, and streamed TTS over a Vobiz audio stream. | [Agent STT](<https://pypi.org/project/speechmatics-agent-stt/>), [TTS](<https://pypi.org/project/speechmatics-tts/>) | Python | intermediate |
 | [Vobiz Live Call Transcription](<../integrations/vobiz/02-live-call-transcription/README.md>) · [Details](#example-vobiz-live-call-transcription) | Transcribe both sides of a live phone call as separate speakers with channel diarization. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="language-typescript"></a>
 ### TypeScript
@@ -384,6 +395,7 @@ Browse: [Package](#by-package) · [Feature](#by-feature) · [Language](#by-langu
 | [Alphanumerics Voice Form Filler](<../use-cases/08-alphanumerics-form-filler/README.md>) · [Details](#example-alphanumerics-form-filler) | Fill a browser form with spoken names, email addresses, and numbers through LiveKit. | [LiveKit adapter](<https://pypi.org/project/livekit-plugins-speechmatics/>) | Python, JavaScript | intermediate |
 | [Wall of Voices](<../use-cases/10-wall-of-voices/README.md>) **Preview** · [Details](#example-wall-of-voices) | Display live multilingual transcripts with per-word language labels and colors. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python, JavaScript | intermediate |
 | [Oak Consultation Studio](<../use-cases/11-oak-consultation-studio/README.md>) · [Details](#example-oak-consultation-studio) | Explore multilingual medical transcripts with Oak 1, audio playback, and speaker labels. | Direct API / configuration | Python, JavaScript | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="language-dart"></a>
 ### Dart
@@ -665,6 +677,7 @@ Captions, live transcript displays, sentiment, topics, and summaries.
 | [Flutter Mobile Transcription App](<../use-cases/09-flutter-mobile-transcription/README.md>) · [Details](#example-flutter-mobile-transcription) | Record or upload audio from a mobile app, then view transcripts, captions, and insights. | Direct API / configuration | Dart | intermediate |
 | [Wall of Voices](<../use-cases/10-wall-of-voices/README.md>) **Preview** · [Details](#example-wall-of-voices) | Display live multilingual transcripts with per-word language labels and colors. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python, JavaScript | intermediate |
 | [Vobiz Live Call Transcription](<../integrations/vobiz/02-live-call-transcription/README.md>) · [Details](#example-vobiz-live-call-transcription) | Transcribe both sides of a live phone call as separate speakers with channel diarization. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="collection-mobile"></a>
 ### Mobile
@@ -720,6 +733,7 @@ Mobile audio capture and transcription applications.
 | [Oak Consultation Studio](<../use-cases/11-oak-consultation-studio/README.md>) · [Details](#example-oak-consultation-studio) | Explore multilingual medical transcripts with Oak 1, audio playback, and speaker labels. | Direct API / configuration | Python, JavaScript | intermediate |
 | [Vobiz Phone Voice Agent](<../integrations/vobiz/01-phone-voice-agent/README.md>) · [Details](#example-vobiz-phone-voice-agent) | Answer phone calls with agent STT, an LLM, and streamed TTS over a Vobiz audio stream. | [Agent STT](<https://pypi.org/project/speechmatics-agent-stt/>), [TTS](<https://pypi.org/project/speechmatics-tts/>) | Python | intermediate |
 | [Vobiz Live Call Transcription](<../integrations/vobiz/02-live-call-transcription/README.md>) · [Details](#example-vobiz-live-call-transcription) | Transcribe both sides of a live phone call as separate speakers with channel diarization. | [Realtime](<https://pypi.org/project/speechmatics-rt/>) | Python | intermediate |
+| [Bulk Batch Transcription](<../use-cases/12-bulk-batch-transcription/README.md>) · [Details](#example-bulk-batch-transcription) | Transcribe hundreds of hours of recordings into subtitles and transcripts, from the command line or a local web app. | [Batch](<https://pypi.org/project/speechmatics-batch/>) | Python, JavaScript | intermediate |
 
 <a id="difficulty-advanced"></a>
 ### Advanced
@@ -1349,6 +1363,24 @@ Implementation: current; kind: code; difficulty: intermediate; languages: Python
 - Demos: [Local](<../integrations/vobiz/02-live-call-transcription/README.md>): Speechmatics and Vobiz accounts, two phones, and an HTTPS tunnel; see the walkthrough for setup.
 - Demonstrated model IDs: enhanced
 - Demo access: Requires a Vobiz number, a second phone to bridge to, and a public HTTPS tunnel; the proxy repoints the number unless run with `--no-setup`.
+
+<a id="example-bulk-batch-transcription"></a>
+### Bulk Batch Transcription
+
+Example ID: `bulk-batch-transcription`. [Canonical README](<../use-cases/12-bulk-batch-transcription/README.md>).
+
+Transcribe folders or URL lists of long recordings into one SRT, TXT and JSON per file with concurrent Batch API jobs on Melia 1, Oak 1, Enhanced or Standard, with every extra option each model accepts (translation, summaries, chapters, topics, Entity Detection, PII Redaction and more), from the command line or a local web app: cost and time estimates before anything is billed, shared back-off on rate limits, a resumable manifest, per-file progress with pause and resume, and lost-response recovery through tracking metadata so no file is submitted twice.
+
+Implementation: current; kind: code; difficulty: intermediate; languages: Python, JavaScript.
+
+- APIs: [Speechmatics Batch API](<https://docs.speechmatics.com/speech-to-text/batch/quickstart>)
+- Packages: [Batch](<https://pypi.org/project/speechmatics-batch/>)
+- Features: Batch transcription, Speaker diarization, Channel diarization, Custom dictionary, Speech intelligence, Sentiment analysis, Topic detection, Summarization, Translation
+- Integrations: None listed
+- Collections: Captions and insights
+- Estimated time: 15 minutes; last updated: 2026-12-01
+- Demos: [Local](<../use-cases/12-bulk-batch-transcription/README.md>): Speechmatics API key and a folder of recordings or a list of audio URLs; the web app starts from a double-click launcher, and a dry run or demo mode needs no key.<br>[Recording](<../use-cases/12-bulk-batch-transcription/assets/bulk-batch-transcription.gif>): Recorded web app walkthrough in demo mode: adding folders, choosing a model and extra options, estimates, live per-file progress and a transcript preview.
+- Demonstrated model IDs: melia-1, oak-1, enhanced, standard
 
 ---
 

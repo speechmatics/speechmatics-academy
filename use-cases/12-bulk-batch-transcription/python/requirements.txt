@@ -1,0 +1,14 @@
+# Direct dependencies only (tested with speechmatics-batch 1.2.0, mutagen 1.48, rich 15.0,
+# fastapi 0.165 and uvicorn 0.55 on Python 3.12)
+
+mutagen>=1.47.0
+python-dotenv>=1.2.4
+rich>=13.0.0
+speechmatics-batch>=1.2.0
+
+# The web app (server.py)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
+# Tests only (FastAPI's TestClient)
+httpx>=0.27.0

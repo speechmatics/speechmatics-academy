@@ -226,7 +226,7 @@ Explore examples by industry or workflow. Each collection brings together relate
 | Telephony | [7&nbsp;examples](<collections/telephony/README.md>) | Phone assistants, SIP and Media Streams, and recorded-call analysis. | Python |
 | Multilingual | [6&nbsp;examples](<collections/multilingual/README.md>) | Translation, bilingual transcription, and multilingual code-switching. | Python, JavaScript, Dart |
 | Voice agents | [17&nbsp;examples](<collections/voice-agents/README.md>) | Speech interfaces, turn handling, and complete conversational pipelines. | Python, TypeScript, JavaScript |
-| Captions and insights | [6&nbsp;examples](<collections/captions-insights/README.md>) | Captions, live transcript displays, sentiment, topics, and summaries. | Python, JavaScript, Dart |
+| Captions and insights | [7&nbsp;examples](<collections/captions-insights/README.md>) | Captions, live transcript displays, sentiment, topics, and summaries. | Python, JavaScript, Dart |
 | Mobile | [1&nbsp;example](<use-cases/09-flutter-mobile-transcription/README.md>) | Mobile audio capture and transcription applications. | Dart |
 <!-- END GENERATED: use-cases -->
 
