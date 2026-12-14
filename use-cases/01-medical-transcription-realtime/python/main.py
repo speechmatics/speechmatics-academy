@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 from speechmatics.rt import (
     AsyncClient,
     AuthenticationError,
-    OperatingPoint,
+    Model,
     ServerMessageType,
     SpeakerDiarizationConfig,
     TranscriptionConfig,
@@ -47,7 +47,7 @@ async def main():
     # Configure transcription with medical vocabulary
     config = TranscriptionConfig(
         language="en",
-        operating_point=OperatingPoint.ENHANCED,  # Best accuracy for medical terms
+        model=Model.ENHANCED,  # Best accuracy for medical terms
         domain="medical",  # Medical-optimized language pack
         enable_partials=True,
         diarization="speaker",

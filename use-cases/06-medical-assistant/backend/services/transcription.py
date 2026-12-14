@@ -10,7 +10,7 @@ from speechmatics.rt import (
     AudioEncoding,
     AudioFormat,
     ConversationConfig,
-    OperatingPoint,
+    Model,
     ServerMessageType,
     SpeakerDiarizationConfig,
     TranscriptionConfig,
@@ -103,7 +103,7 @@ class TranscriptionService:
         """Build RT SDK transcription config with medical settings."""
         return TranscriptionConfig(
             language=self.language,
-            operating_point=OperatingPoint.ENHANCED,
+            model=Model.ENHANCED,
             domain="medical",
             enable_entities=True,
             enable_partials=True,

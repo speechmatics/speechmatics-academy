@@ -5,7 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from speechmatics.batch import AsyncClient, AuthenticationError, OperatingPoint, TranscriptionConfig
+from speechmatics.batch import AsyncClient, AuthenticationError, Model, TranscriptionConfig
 
 load_dotenv()
 
@@ -39,7 +39,7 @@ async def main():
             # Configure transcription
             config = TranscriptionConfig(
                 language="en",
-                operating_point=OperatingPoint.ENHANCED,
+                model=Model.ENHANCED,
             )
 
             # Transcribe with batch API

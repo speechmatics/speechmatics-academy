@@ -113,11 +113,11 @@ Silero VAD requires exactly 512 samples per call at 16 kHz. Each incoming frame 
 #### Batch API submission
 
 ```python
-from speechmatics.batch import AsyncClient, OperatingPoint, TranscriptionConfig
+from speechmatics.batch import AsyncClient, Model, TranscriptionConfig
 
 TRANSCRIPTION_CONFIG = TranscriptionConfig(
     language="en",
-    operating_point=OperatingPoint.ENHANCED,
+    model=Model.ENHANCED,
 )
 
 async with AsyncClient(api_key=API_KEY) as client:
@@ -153,7 +153,7 @@ Each chunk is wrapped in an in-memory WAV container (`io.BytesIO`) — no tempor
 | Parameter | Options | Description |
 |---|---|---|
 | `language` | `"en"`, `"es"`, `"fr"`, etc. | Transcription language |
-| `operating_point` | `OperatingPoint.STANDARD`, `ENHANCED` | `ENHANCED` gives higher accuracy at higher cost |
+| `model` | `Model.STANDARD`, `ENHANCED` | `ENHANCED` gives higher accuracy at higher cost |
 
 > [!TIP]
 > For a supported language pack, add `domain="medical"` to the Enhanced configuration to select **Batch Enhanced Medical**. For multilingual healthcare audio, see [Oak 1](../11-oak-consultation-studio/), which uses a different model configuration and does not take a domain flag.
@@ -242,7 +242,7 @@ The core capture-and-submit pipeline is identical to the simple example. The spe
 ```python
 FIRST_CHUNK_CONFIG = TranscriptionConfig(
     language="en",
-    operating_point=OperatingPoint.ENHANCED,
+    model=Model.ENHANCED,
     diarization="speaker",
     speaker_diarization_config={"get_speakers": True},
 )
@@ -270,7 +270,7 @@ Only the first speaker is remapped. The raw diarization label (e.g. `"S1"`) is r
 ```python
 config = TranscriptionConfig(
     language="en",
-    operating_point=OperatingPoint.ENHANCED,
+    model=Model.ENHANCED,
     diarization="speaker",
     speaker_diarization_config={"speakers": speaker_labels},
 )

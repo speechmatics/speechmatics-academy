@@ -67,13 +67,13 @@ from speechmatics.rt import (
     AuthenticationError,
     TranscriptionConfig,
     ServerMessageType,
-    OperatingPoint,
+    Model,
     SpeakerDiarizationConfig,
 )
 
 config = TranscriptionConfig(
     language="en",
-    operating_point=OperatingPoint.ENHANCED,  # Best accuracy for medical terms
+    model=Model.ENHANCED,  # Best accuracy for medical terms
     domain="medical",  # Medical-optimized language pack
     enable_partials=True,
     diarization="speaker",
@@ -115,14 +115,14 @@ except (AuthenticationError, ValueError) as e:
 | Parameter | Options | Description |
 |-----------|---------|-------------|
 | `language` | `"en"`, `"es"`, `"fr"`, etc. | Transcription language |
-| `operating_point` | `OperatingPoint.ENHANCED`, `STANDARD` | Enhanced for best accuracy on medical terms |
+| `model` | `Model.ENHANCED`, `STANDARD` | Enhanced for best accuracy on medical terms |
 | `domain` | `"medical"` | Medical-optimized language pack with clinical terminology |
 | `enable_partials` | `True`, `False` | Show real-time partial transcripts |
 | `additional_vocab` | `[{...}]` | Custom medical terminology |
 | `diarization` | `"speaker"`, `"none"` | Distinguish speakers as S1, S2, etc.; these labels do not identify clinical roles |
 
 > [!TIP]
-> This example selects **Enhanced Medical** with `operating_point=OperatingPoint.ENHANCED` and `domain="medical"` for a supported language pack. **Oak 1** is a separate multilingual healthcare model for the Batch API, selected with `model="oak-1"` and `language="multi"` without a domain flag. Check the [model capabilities](https://docs.speechmatics.com/speech-to-text/models) when choosing between them.
+> This example selects **Enhanced Medical** with `model=Model.ENHANCED` and `domain="medical"` for a supported language pack. **Oak 1** is a separate multilingual healthcare model for the Batch API, selected with `model="oak-1"` and `language="multi"` without a domain flag. Check the [model capabilities](https://docs.speechmatics.com/speech-to-text/models) when choosing between them.
 
 ## Expected Output
 

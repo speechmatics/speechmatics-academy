@@ -50,7 +50,7 @@ async def main():
             # Formatting options
             enable_entities=True,  # Detect dates, times, numbers, currencies
             # Quality settings
-            operating_point="enhanced",  # Best accuracy or "standard" best for speed
+            model="enhanced",  # Best accuracy or "standard" best for speed
         )
 
         print(" Configuration:")
@@ -58,7 +58,7 @@ async def main():
         print(f"   Diarization: {config.diarization}")
         print(f"   Custom vocabulary: {len(config.additional_vocab)} terms")
         print(f"   Entity detection: {config.enable_entities}")
-        print(f"   Operating point: {config.operating_point}")
+        print(f"   Model: {config.model}")
         print()
 
         print(" Transcribing with full configuration...")

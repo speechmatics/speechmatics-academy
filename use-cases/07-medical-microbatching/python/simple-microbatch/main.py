@@ -26,7 +26,7 @@ import torch
 from dotenv import load_dotenv
 from silero_vad import VADIterator, load_silero_vad
 
-from speechmatics.batch import AsyncClient, OperatingPoint, TranscriptionConfig
+from speechmatics.batch import AsyncClient, Model, TranscriptionConfig
 from speechmatics.rt import Microphone
 
 load_dotenv()
@@ -49,7 +49,7 @@ INT16_MAX: float = 32768.0  # normalises int16 PCM to [-1, 1]
 
 TRANSCRIPTION_CONFIG = TranscriptionConfig(
     language="en",
-    operating_point=OperatingPoint.ENHANCED,
+    model=Model.ENHANCED,
 )
 
 POLLING_INTERVAL: float = 2.0

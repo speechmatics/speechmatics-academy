@@ -178,12 +178,12 @@ config = JobConfig(
 
 ### 6. Model Selection
 
-**What it does**: Select the Standard or Enhanced model variant. The code below uses the older `operating_point` field for compatibility with this example. Current APIs prefer `model`; do not set both fields in one request.
+**What it does**: Select the Standard or Enhanced model variant with `model`. It replaces the deprecated `operating_point` field; do not set both fields in one request.
 
 ```python
 config = TranscriptionConfig(
     language="en",
-    operating_point="enhanced",  # or "standard"
+    model="enhanced",  # or "standard"
 )
 ```
 
@@ -201,7 +201,7 @@ Here's an example combining multiple options:
 import asyncio
 import os
 from dotenv import load_dotenv
-from speechmatics.batch import AsyncClient, TranscriptionConfig, OperatingPoint
+from speechmatics.batch import AsyncClient, TranscriptionConfig
 
 load_dotenv()
 
@@ -228,7 +228,7 @@ async def main():
             enable_entities=True,  # Detect dates, times, numbers
 
             # Quality
-            operating_point="enhanced",
+            model="enhanced",
         )
 
         # Transcribe with config
@@ -244,7 +244,7 @@ if __name__ == "__main__":
 | Category                      | Feature              | Config Parameter             | Values                                              | Description                                                                 |
 |-------------------------------|----------------------|------------------------------|-----------------------------------------------------|-----------------------------------------------------------------------------|
 | **Core Settings**          | Language             | `language`                   | `"en"`, `"es"`, `"fr"`, etc. (default: `"en"`)      | ISO 639-1 language code for transcription                                   |
-| **Core Settings**          | Quality              | `operating_point`            | `OperatingPoint.STANDARD`, `ENHANCED` (default)     | Acoustic model to use - enhanced for best accuracy, standard for speed      |
+| **Core Settings**          | Quality              | `model`                      | `Model.STANDARD`, `ENHANCED` (default)              | Acoustic model to use - enhanced for best accuracy, standard for speed      |
 | **Core Settings**          | Output Locale        | `output_locale`              | RFC-5646 code (e.g., `"en-US"`)                     | Language code for transcript output formatting                              |
 | **Core Settings**          | Domain               | `domain`                     | `"medical"`, etc.                                   | Language pack optimized for specific domain                                 |
 | **Speech Recognition**     | Speaker Labels       | `diarization`                | `"speaker"`, `"channel"`, `"channel_and_speaker"`   | Type of diarization - identifies different speakers or channels             |
@@ -272,7 +272,7 @@ SPEECHMATICS CONFIGURATION GUIDE
    Diarization: speaker
    Custom vocabulary: 4 terms
    Entity detection: True
-   Operating point: OperatingPoint.ENHANCED
+   Model: enhanced
 
  Transcribing with full configuration...
 
