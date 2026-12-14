@@ -69,7 +69,7 @@ from speechmatics.batch import (
     SentimentAnalysisConfig,
     TopicDetectionConfig,
     SummarizationConfig,
-    OperatingPoint,
+    Model,
 )
 
 # Channel labels for stereo call recordings
@@ -79,7 +79,7 @@ config = JobConfig(
     type=JobType.TRANSCRIPTION,
     transcription_config=TranscriptionConfig(
         language="en",
-        operating_point=OperatingPoint.ENHANCED,
+        model=Model.ENHANCED,
         diarization="channel",
         channel_diarization_labels=CHANNEL_LABELS,
     ),
@@ -107,7 +107,7 @@ async with AsyncClient(api_key=api_key) as client:
 | Parameter | Options | Description |
 |-----------|---------|-------------|
 | `language` | `"en"`, `"es"`, `"fr"`, etc. | Transcription language |
-| `operating_point` | `OperatingPoint.ENHANCED`, `STANDARD` | Enhanced for best accuracy |
+| `model` | `Model.ENHANCED`, `STANDARD` | Enhanced for best accuracy |
 | `diarization` | `"channel"`, `"speaker"`, `"none"` | Channel for stereo, speaker for mono |
 | `channel_diarization_labels` | `["Agent", "Customer"]` | Custom labels for each channel |
 | `summary_length` | `"brief"`, `"detailed"` | Summary detail level |

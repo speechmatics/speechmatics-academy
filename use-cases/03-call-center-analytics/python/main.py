@@ -17,7 +17,7 @@ from speechmatics.batch import (
     AuthenticationError,
     JobConfig,
     JobType,
-    OperatingPoint,
+    Model,
     SentimentAnalysisConfig,
     SummarizationConfig,
     TopicDetectionConfig,
@@ -99,7 +99,7 @@ async def main():
                 type=JobType.TRANSCRIPTION,
                 transcription_config=TranscriptionConfig(
                     language="en",
-                    operating_point=OperatingPoint.ENHANCED,
+                    model=Model.ENHANCED,
                     diarization="channel",
                     channel_diarization_labels=CHANNEL_LABELS,
                 ),

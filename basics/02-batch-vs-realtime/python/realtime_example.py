@@ -12,7 +12,7 @@ from speechmatics.rt import (
     AudioFormat,
     AuthenticationError,
     Microphone,
-    OperatingPoint,
+    Model,
     ServerMessageType,
     TranscriptionConfig,
     TranscriptResult,
@@ -44,7 +44,7 @@ async def main():
     transcription_config = TranscriptionConfig(
         language="en",
         enable_partials=True,
-        operating_point=OperatingPoint.ENHANCED,
+        model=Model.ENHANCED,
     )
 
     # Initialize microphone

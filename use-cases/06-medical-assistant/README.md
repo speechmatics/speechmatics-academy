@@ -14,7 +14,7 @@ Combines the Speechmatics Realtime SDK for Speech to Text (STT) with OpenAI GPT-
 - Diarization tuning with `speaker_sensitivity` and `prefer_current_speaker`
 - Enhanced Medical configuration with a custom dictionary (English + Arabic terms)
 - Turn detection with `ConversationConfig(end_of_utterance_silence_trigger=0.7)` — automatic silence-based end-of-utterance
-- `OperatingPoint.ENHANCED` to select the Enhanced model
+- `Model.ENHANCED` to select the Enhanced model
 - `audio_filtering_config` for background noise filtering
 - Streaming audio from browser microphone via AudioWorklet API
 - Building a WebSocket pipeline: Browser → FastAPI → Speechmatics RT SDK
@@ -113,7 +113,7 @@ from speechmatics.rt import (
     AudioEncoding,
     AudioFormat,
     ConversationConfig,
-    OperatingPoint,
+    Model,
     ServerMessageType,
     SpeakerDiarizationConfig,
     TranscriptionConfig,
@@ -123,7 +123,7 @@ from speechmatics.rt import (
 # end_of_utterance_silence_trigger=0.7 detects when a speaker has finished.
 config = TranscriptionConfig(
     language="ar_en",                          # Bilingual Arabic + English
-    operating_point=OperatingPoint.ENHANCED,   # Highest accuracy transcription
+    model=Model.ENHANCED,   # Highest accuracy transcription
     domain="medical",                          # Medical-optimized language pack
     enable_entities=True,                      # Structured entity recognition
     enable_partials=True,                      # Real-time partial transcripts
@@ -171,7 +171,7 @@ async with AsyncClient(
 ```
 
 > [!TIP]
-> The code selects **Enhanced Medical** with `operating_point=OperatingPoint.ENHANCED` and `domain="medical"` and uses the preview endpoint for its bilingual configuration. Verify access and supported language-pack combinations before use. **Oak 1** is a separate multilingual healthcare model for Batch transcription; it uses `model="oak-1"`, `language="multi"`, and no domain flag. See the [current model capabilities](https://docs.speechmatics.com/speech-to-text/models).
+> The code selects **Enhanced Medical** with `model=Model.ENHANCED` and `domain="medical"` and uses the preview endpoint for its bilingual configuration. Verify access and supported language-pack combinations before use. **Oak 1** is a separate multilingual healthcare model for Batch transcription; it uses `model="oak-1"`, `language="multi"`, and no domain flag. See the [current model capabilities](https://docs.speechmatics.com/speech-to-text/models).
 >
 > **Turn detection** uses `ConversationConfig(end_of_utterance_silence_trigger=0.7)` — the server fires `END_OF_UTTERANCE` events after 0.7 seconds of silence, signaling the speaker has finished. Combined with `enable_partials=True`, you get real-time feedback during speech and clean final transcripts at utterance boundaries.
 
@@ -241,7 +241,7 @@ ICD-10 CODES:
 - Bilingual `ar_en` transcription (Arabic + English in single stream)
 - Speaker diarization with `SpeakerDiarizationConfig(max_speakers=2, speaker_sensitivity=0.7, prefer_current_speaker=True)`
 - Enhanced Medical selected with `domain="medical"` for a supported language pack
-- `OperatingPoint.ENHANCED` to select the Enhanced model
+- `Model.ENHANCED` to select the Enhanced model
 - Custom vocabulary with `sounds_like` phonetic hints (plain dicts)
 - Partial transcripts for live typing indicators (`enable_partials=True`)
 - Turn detection with `ConversationConfig(end_of_utterance_silence_trigger=0.7)` + `END_OF_UTTERANCE` events
@@ -261,7 +261,7 @@ ICD-10 CODES:
 | Parameter | Default | Options | Description |
 |-----------|---------|---------|-------------|
 | `language` | `ar_en` | `en`, `ar`, `ar_en` | Transcription language |
-| `operating_point` | `ENHANCED` | `OperatingPoint.ENHANCED`, `OperatingPoint.STANDARD` | Enhanced model; Medical requires a supported language/configuration |
+| `model` | `ENHANCED` | `Model.ENHANCED`, `Model.STANDARD` | Enhanced model; Medical requires a supported language/configuration |
 | `domain` | `medical` | `medical`, (none) | Medical vocabulary optimization |
 | `enable_entities` | `True` | `True`, `False` | Structured entity recognition |
 | `enable_partials` | `True` | `True`, `False` | Realtime partial transcripts |

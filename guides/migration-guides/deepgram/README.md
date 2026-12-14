@@ -32,7 +32,7 @@ Switching from Deepgram? This guide shows you equivalent features and code patte
 
 | Feature | Deepgram | Speechmatics | Notes |
 |---------|----------|--------------|-------|
-| **Model Selection** | `model="nova-3"` | `operating_point="enhanced"` | Enhanced for best accuracy, `"standard"` for faster turnaround |
+| **Model Selection** | `model="nova-3"` | `model="enhanced"` | Enhanced for best accuracy, `"standard"` for faster turnaround |
 | **Language** | `language="en-US"` | `language="en"` | Speechmatics uses ISO 639-1 codes; no locale variants needed (handles all accents automatically). Mandarin uses `cmn` with `output_locale` for Simplified/Traditional formatting |
 | **Sample Rate** | `sample_rate=16000` | `sample_rate=16000` | Same parameter in AudioFormat |
 | **Encoding** | `encoding="linear16"` | `encoding="pcm_s16le"` | Slightly different naming |
@@ -346,7 +346,7 @@ async def transcribe():
     async with AsyncClient(api_key="YOUR_API_KEY") as client:
         config = TranscriptionConfig(
             language="en",
-            operating_point="enhanced",
+            model="enhanced",
             diarization="speaker",
             enable_entities=True
         )
@@ -410,7 +410,7 @@ async def stream_audio():
                 audio_file,
                 transcription_config=TranscriptionConfig(
                     language="en",
-                    operating_point="enhanced",
+                    model="enhanced",
                     diarization="speaker",
                     enable_partials=True
                 ),
@@ -786,7 +786,7 @@ async def transcribe_consultation():
     async with AsyncClient(api_key=os.getenv("SPEECHMATICS_API_KEY")) as client:
         config = TranscriptionConfig(
             language="en",
-            operating_point="enhanced",
+            model="enhanced",
             domain="medical",          # Medical sub-variant of Enhanced
             diarization="speaker",      # Separate speakers
             enable_entities=True,

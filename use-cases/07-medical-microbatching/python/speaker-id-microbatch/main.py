@@ -31,7 +31,7 @@ import torch
 from dotenv import load_dotenv
 from silero_vad import VADIterator, load_silero_vad
 
-from speechmatics.batch import AsyncClient, OperatingPoint, TranscriptionConfig
+from speechmatics.batch import AsyncClient, Model, TranscriptionConfig
 from speechmatics.rt import Microphone
 
 load_dotenv()
@@ -54,7 +54,7 @@ INT16_MAX: float = 32768.0  # normalises int16 PCM to [-1, 1]
 
 FIRST_CHUNK_CONFIG = TranscriptionConfig(
     language="en",
-    operating_point=OperatingPoint.ENHANCED,
+    model=Model.ENHANCED,
     diarization="speaker",
     speaker_diarization_config={"get_speakers": True},
 )
@@ -177,7 +177,7 @@ async def capture_and_transcribe(
                     await speaker_labels_ready.wait()
                     config = TranscriptionConfig(
                         language="en",
-                        operating_point=OperatingPoint.ENHANCED,
+                        model=Model.ENHANCED,
                         diarization="speaker",
                         speaker_diarization_config={"speakers": speaker_labels} if speaker_labels else {},
                     )
@@ -199,7 +199,7 @@ async def capture_and_transcribe(
             await speaker_labels_ready.wait()
             config = TranscriptionConfig(
                 language="en",
-                operating_point=OperatingPoint.ENHANCED,
+                model=Model.ENHANCED,
                 diarization="speaker",
                 speaker_diarization_config={"speakers": speaker_labels} if speaker_labels else {},
             )

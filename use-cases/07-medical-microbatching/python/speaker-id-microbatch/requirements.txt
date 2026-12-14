@@ -2,6 +2,6 @@ silero-vad
 torch
 numpy
 PyAudio
-speechmatics-batch
-speechmatics-rt
+speechmatics-batch>=1.2.0
+speechmatics-rt>=1.2.1
 dotenv

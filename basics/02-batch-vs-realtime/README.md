@@ -126,7 +126,7 @@ import os
 import time
 from pathlib import Path
 from dotenv import load_dotenv
-from speechmatics.batch import AsyncClient, TranscriptionConfig, OperatingPoint, AuthenticationError
+from speechmatics.batch import AsyncClient, TranscriptionConfig, Model, AuthenticationError
 
 # Load environment variables
 load_dotenv()
@@ -155,7 +155,7 @@ async def main():
             # Configure transcription
             config = TranscriptionConfig(
                 language="en",
-                operating_point=OperatingPoint.ENHANCED,
+                model=Model.ENHANCED,
             )
 
             # Transcribe with batch API
@@ -197,7 +197,7 @@ from speechmatics.rt import (
     ServerMessageType,
     TranscriptionConfig,
     TranscriptResult,
-    OperatingPoint,
+    Model,
     AudioFormat,
     AudioEncoding,
     Microphone,
@@ -225,7 +225,7 @@ async def main():
     transcription_config = TranscriptionConfig(
         language="en",
         enable_partials=True,
-        operating_point=OperatingPoint.ENHANCED,
+        model=Model.ENHANCED,
     )
 
     # Initialize microphone
@@ -323,7 +323,7 @@ Model and configuration affect accuracy, latency and cost. Check [current models
 **Batch Mode:**
 - File-based transcription with AsyncClient
 - Complete file processing with wait for results
-- Enhanced accuracy with OperatingPoint configuration
+- Enhanced accuracy with `model` configuration
 - Processing time measurement
 
 **Realtime Mode:**
