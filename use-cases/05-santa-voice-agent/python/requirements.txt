@@ -1,14 +1,14 @@
 # LiveKit Agent Framework
-livekit-agents~=1.8.8
+livekit-agents~=1.9.2
 
 # LiveKit Plugins
-livekit-plugins-openai~=1.8.8
-livekit-plugins-speechmatics~=1.8.8
-livekit-plugins-elevenlabs~=1.8.8
-livekit-plugins-silero~=1.8.8
+livekit-plugins-openai~=1.9.2
+livekit-plugins-speechmatics~=1.9.2
+livekit-plugins-elevenlabs~=1.9.2
+livekit-plugins-silero~=1.8.12
 
 # Environment variables
 python-dotenv>=1.2.4
 
 # Timezone support (required for Windows)
-tzdata>=2026.5
+tzdata>=2026.6

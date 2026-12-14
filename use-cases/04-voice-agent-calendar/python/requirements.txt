@@ -1,12 +1,12 @@
 # Direct dependencies only
 
 python-dotenv>=1.2.4
-livekit-agents>=1.8.8
-livekit-plugins-speechmatics>=1.8.8
-livekit-plugins-openai>=1.8.8
-livekit-plugins-silero>=1.8.8
+livekit-agents>=1.9.2
+livekit-plugins-speechmatics>=1.9.2
+livekit-plugins-openai>=1.9.2
+livekit-plugins-silero>=1.8.12
 
 # Google Calendar integration
-google-api-python-client>=2.201.0
-google-auth>=2.62.0
-tzdata>=2026.5  # Required for timezone support on Windows
+google-api-python-client>=2.204.1
+google-auth>=2.63.5
+tzdata>=2026.6  # Required for timezone support on Windows
