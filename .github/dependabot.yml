@@ -77,3 +77,10 @@ updates:
     groups:
       docker-deps:
         patterns: ["*"]
+    ignore:
+      # Hold the vapi image on Python 3.14: vapi-server-sdk caps
+      # pydantic-core <2.44, and pydantic-core only ships Python 3.15 wheels
+      # from 2.44, so pip falls back to a source build that fails on -slim.
+      # Drop this once vapi-server-sdk allows pydantic-core >=2.44.
+      - dependency-name: "python"
+        versions: [">= 3.15"]
