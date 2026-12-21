@@ -1,5 +1,5 @@
 # Speechmatics Agent STT SDK (pulls in speechmatics-rt)
-speechmatics-agent-stt>=0.3.0
+speechmatics-agent-stt>=0.4.0
 
 # Utilities
 python-dotenv>=1.2.4
