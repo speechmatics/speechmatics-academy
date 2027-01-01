@@ -200,7 +200,7 @@ The Batch API docs do not say which status an account that has run out of credit
 
 > [!NOTE]
 > 1. **Discover**: Every supported file under the folder, or every URL in the list, becomes one job.
-> 2. **Submit**: Up to `--concurrency` jobs are in flight at once, submitted no faster than 5 per second. Each job carries a tracking reference derived from its file path or URL. An `HTTP 429` pauses all submissions.
+> 2. **Submit**: Up to `--concurrency` jobs are in flight at once, submitted no faster than 5 per second. The runner saves a new tracking reference in the manifest before uploading each recording. An `HTTP 429` pauses all submissions.
 > 3. **Record**: The manifest is written before each upload starts (`submitting`) and as soon as the job ID is known (`running`).
 > 4. **Wait and save**: Each job is polled with back-off, then its SRT, TXT and JSON are saved and the item is marked `done`.
 > 5. **Resume**: A rerun skips `done` items, keeps waiting on `running` ones, and checks `submitting` ones against the server before deciding whether to submit them again.
@@ -236,7 +236,9 @@ The SDK raises `AuthenticationError` for `401` and `403` before this function is
 
 ### Finding a job after a lost response
 
-Each job is submitted with a `tracking.reference`, a hash of its file path or URL. To find a job, the runner lists recent jobs and checks each candidate's details for that reference:
+Two batches on the same account can both contain `interview.wav`. Before sending the file, the runner saves a random `tracking.reference` in the batch's manifest. If the response is lost, it checks recent jobs for that exact reference, even if another batch has since submitted a file with the same name.
+
+For a submission started with an older manifest that has no saved reference, the runner still uses the original hash of the relative path or URL. Those older submissions can be ambiguous when batches overlap.
 
 ```python
 jobs = await client.list_jobs(limit=100, created_before=before)
@@ -247,7 +249,7 @@ for job in jobs:
         continue
     details = await client.get_job_info(job.id, wait=0)
     tracking = details.config.tracking if details.config else None
-    if tracking and tracking.reference == item.reference:
+    if tracking and tracking.reference == reference:
         return job.id
 ```
 
@@ -311,7 +313,7 @@ JobConfig(
         features=features,  # the extra options above
     ),
     fetch_data=FetchData(url=item.url, auth_headers=auth_headers) if item.url else None,
-    tracking=TrackingConfig(title=item.name[-200:], reference=item.reference, tags=[JOB_TAG]),
+    tracking=TrackingConfig(title=item.name[-200:], reference=reference, tags=[JOB_TAG]),
     **feature_options.job_extras(args.language, features),  # translation, summary, chapters, ...
 )
 ```

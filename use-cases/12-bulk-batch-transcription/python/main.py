@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import os
+import secrets
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -150,8 +151,8 @@ class Item:
     rename_matched: bool = True  # False when --rename-suffix was given but this name does not end in it
 
     @property
-    def reference(self) -> str:
-        """Stable ID sent as tracking metadata, used to find this item's job after a lost response."""
+    def legacy_reference(self) -> str:
+        """Older manifests used the path or URL alone to recover an unconfirmed submission."""
         return hashlib.sha256(self.key.encode("utf-8")).hexdigest()[:32]
 
 
@@ -453,7 +454,7 @@ def report_names(args: argparse.Namespace, items: list[Item]) -> bool:
 # --- Talking to the Batch API ----------------------------------------------
 
 
-def job_config(args: argparse.Namespace, item: Item) -> JobConfig:
+def job_config(args: argparse.Namespace, item: Item, reference: str) -> JobConfig:
     # domain (the Spanish & English pack) and link_auth_headers (private links) are only set by the web app
     auth_headers = getattr(args, "link_auth_headers", None) or None
     features = getattr(args, "features", None) or {}  # Optional extras such as translation: see features.py
@@ -468,7 +469,7 @@ def job_config(args: argparse.Namespace, item: Item) -> JobConfig:
             features=features,
         ),
         fetch_data=FetchData(url=item.url, auth_headers=auth_headers) if item.url else None,
-        tracking=TrackingConfig(title=item.name[-200:], reference=item.reference, tags=[JOB_TAG]),
+        tracking=TrackingConfig(title=item.name[-200:], reference=reference, tags=[JOB_TAG]),
         **feature_options.job_extras(args.language, features),
     )
 
@@ -506,7 +507,7 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-async def find_submitted_job(client: Any, item: Item, submitted_at: datetime) -> Optional[str]:
+async def find_submitted_job(client: Any, item: Item, submitted_at: datetime, reference: str) -> Optional[str]:
     """
     Find the job an earlier submission of this item created, if any.
 
@@ -525,7 +526,7 @@ async def find_submitted_job(client: Any, item: Item, submitted_at: datetime) ->
                 continue
             details = await client.get_job_info(job.id, wait=0)
             tracking = details.config.tracking if details.config else None
-            if tracking and tracking.reference == item.reference:
+            if tracking and tracking.reference == reference:
                 return job.id
         if len(jobs) < 100:
             return None
@@ -534,12 +535,14 @@ async def find_submitted_job(client: Any, item: Item, submitted_at: datetime) ->
 
 async def recover_job(run: Run, item: Item) -> Optional[str]:
     """Resolve a submission with an unknown outcome: adopt the job if it exists, else return None."""
-    submitted_at = parse_time(run.manifest.get(item.key)["submit_started"])
+    entry = run.manifest.get(item.key)
+    submitted_at = parse_time(entry["submit_started"])
+    reference = entry.get("reference") or item.legacy_reference
     settle = LOOKUP_DELAY_S - (datetime.now(timezone.utc) - submitted_at).total_seconds()
     if settle > 0:
         await asyncio.sleep(settle)
     try:
-        job_id = await find_submitted_job(run.client, item, submitted_at)
+        job_id = await find_submitted_job(run.client, item, submitted_at, reference)
     except (BatchError, JobError) as error:
         raise LookupUnavailable(str(error)) from error
     if job_id:
@@ -548,9 +551,9 @@ async def recover_job(run: Run, item: Item) -> Optional[str]:
     return job_id
 
 
-async def send(run: Run, item: Item) -> Any:
+async def send(run: Run, item: Item, reference: str) -> Any:
     """Upload one file, streamed from disk with its progress shown, or hand the API the item's URL."""
-    config = job_config(run.args, item)
+    config = job_config(run.args, item, reference)
     if not item.path:
         return await run.client.submit_job(None, config=config)  # The API fetches item.url itself
     with UploadReader(item.path, run.display.upload_started(item)) as audio:
@@ -562,15 +565,17 @@ async def send(run: Run, item: Item) -> Any:
 
 async def submit(run: Run, item: Item) -> Optional[str]:
     """Submit one item, retrying only when the job is known not to exist."""
+    # Two batches on the same account can contain different recordings under the same relative path.
+    reference = secrets.token_hex(16)
     attempts = rate_limited = 0
     while attempts < MAX_SUBMIT_ATTEMPTS:
         await run.limiter.wait()
         if run.stopping:  # Another worker hit an account-wide refusal: leave this item for the next run
             return None
         # Record the attempt before sending, so a crash mid-upload is detected on the next run
-        run.manifest.update(item.key, status=SUBMITTING, submit_started=now_iso())
+        run.manifest.update(item.key, status=SUBMITTING, submit_started=now_iso(), reference=reference)
         try:
-            job = await send(run, item)
+            job = await send(run, item, reference)
         except AuthenticationError:
             run.stopping = True
             run.manifest.update(item.key, status=PENDING)  # Refused outright, so no job exists

@@ -184,7 +184,7 @@ class BulkRunnerTests(BulkRunnerCase):
 
         self.assertEqual(code, 1)
         self.assertEqual(self.client.submit_calls, [])
-        clash = next(line for line in printed.splitlines() if line.startswith("  a: "))
+        clash = next(line for line in printed.splitlines() if line.casefold().startswith("  a: "))
         self.assertEqual(sorted(clash[5:].split(", ")), ["A.wav", "a.mp3"])
         self.assertFalse((self.output / "manifest.json").exists())
 
@@ -318,11 +318,31 @@ class BulkRunnerTests(BulkRunnerCase):
         self.assertEqual(len(self.client.submit_calls), 2)  # The third file was never sent
         self.assertEqual(self.manifest()["day2/c.m4a"]["status"], "pending")
 
-    async def test_crash_mid_submission_is_recovered_on_the_next_run(self):
+    async def test_recovery_ignores_a_newer_batch_with_the_same_relative_path(self):
+        item = main.discover_files(self.audio)[0]
+        self.client.submit_errors = [("accepted", lost_response())]
+        with mock.patch.object(self.client, "list_jobs", side_effect=BatchError("offline")):
+            code, _ = await self.run_batch(items=[item])
+        self.assertEqual(code, 1)
+        self.assertEqual(self.manifest()[item.key]["status"], main.SUBMITTING)
+
+        # A second batch on this account finishes before the first one resumes.
+        with mock.patch.object(self, "output", self.output.parent / "other"):
+            code, _ = await self.run_batch("--model", "standard", items=[item])
+            self.assertEqual(code, 0)
+            self.assertEqual(self.manifest()[item.key]["job_id"], "job2")
+
+        code, _ = await self.run_batch(items=[item])
+
+        self.assertEqual(code, 0)
+        self.assertEqual(self.manifest()[item.key]["job_id"], "job1")
+        self.assertEqual(self.client.submit_calls, [item.path.name, item.path.name])
+
+    async def test_crash_mid_submission_with_a_legacy_manifest_is_recovered_on_the_next_run(self):
         items = main.discover_files(self.audio)
         item = items[0]
         # Simulate a run that died after the server accepted the upload but before the job ID was saved
-        self.client._create(item.path.name, main.job_config(self.args(), item))
+        self.client._create(item.path.name, main.job_config(self.args(), item, item.legacy_reference))
         manifest = main.Manifest(self.output / "manifest.json")
         started = (datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat()
         manifest.update(item.key, status=main.SUBMITTING, submit_started=started)
